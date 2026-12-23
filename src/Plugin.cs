@@ -1,8 +1,13 @@
+using System;
 using BepInEx;
+using R2API;
+using RoR2;
 
 namespace EclipseExtendedContinued;
 
 [BepInPlugin(Guid, Name, Version)]
+[BepInDependency(DifficultyAPI.PluginGUID)]
+[BepInDependency(LanguageAPI.PluginGUID)]
 [BepInIncompatibility("com.groovesalad.EclipseExtended")]
 public class Plugin : BaseUnityPlugin {
     const string Guid = "EclipseExtendedContinued";
@@ -10,6 +15,24 @@ public class Plugin : BaseUnityPlugin {
     const string Version = "0.1.0";
 
     void Awake() {
-        Logger.LogInfo($"{Name} {Version} loaded");
+        EclipseLevel[] levels = {
+            new ExtraBossWave { Number = 9 },
+            new EarlyElites { Number = 10 },
+            new MoreBosses { Number = 11 },
+            new Blindness { Number = 12 },
+            new DamageFalloff { Number = 13 },
+            new FastElites { Number = 14 },
+            new EmptyChests { Number = 15 },
+            new PermanentDamage { Number = 16 },
+        };
+
+        try {
+            Difficulties.Add(levels);
+        } catch (Exception error) {
+            Logger.LogError($"Mod disabled. If the game just updated, that is probably why.\n{error}");
+            return;
+        }
+
+        Logger.LogInfo($"Eclipse now goes up to {EclipseRun.maxEclipseLevel}");
     }
 }
