@@ -27,6 +27,7 @@ public class Plugin : BaseUnityPlugin {
         };
 
         try {
+            Unlocks.Hook();
             Difficulties.Add(levels);
         } catch (Exception error) {
             Logger.LogError($"Mod disabled. If the game just updated, that is probably why.\n{error}");

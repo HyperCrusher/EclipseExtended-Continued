@@ -25,12 +25,15 @@
   </ItemGroup>
 
   <Target Name="Package" AfterTargets="Build">
+    <PropertyGroup>
+      <PackageFolder>bin/$(Configuration)/package</PackageFolder>
+    </PropertyGroup>
     <ItemGroup>
       <PackageFile Include="$(TargetPath);README.md;LICENSE;thunderstore/*" />
     </ItemGroup>
-    <RemoveDir Directories="bin/package" />
-    <Copy SourceFiles="@(PackageFile)" DestinationFolder="bin/package" />
-    <ZipDirectory SourceDirectory="bin/package" DestinationFile="bin/$(AssemblyName).zip" Overwrite="true" />
+    <RemoveDir Directories="$(PackageFolder)" />
+    <Copy SourceFiles="@(PackageFile)" DestinationFolder="$(PackageFolder)" />
+    <ZipDirectory SourceDirectory="$(PackageFolder)" DestinationFile="bin/$(Configuration)/$(AssemblyName).zip" Overwrite="true" />
   </Target>
 
 </Project>
