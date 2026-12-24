@@ -6,9 +6,11 @@ using UnityEngine;
 namespace EclipseExtendedContinued;
 
 static class Difficulties {
+    static EclipseLevel levelEight;
     static EclipseLevel[] levels;
 
-    public static void Add(EclipseLevel[] newLevels) {
+    public static void Add(EclipseLevel newLevelEight, EclipseLevel[] newLevels) {
+        levelEight = newLevelEight;
         levels = newLevels;
 
         foreach (EclipseLevel level in levels) {
@@ -34,9 +36,10 @@ static class Difficulties {
 
     static RuleDef FinishRule(On.RoR2.RuleDef.orig_FromDifficulty orig) {
         RuleDef rule = orig();
-        string description = Language.GetString("ECLIPSE_8_DESCRIPTION");
-
         FixOrder(rule);
+
+        string description = Language.GetString("ECLIPSE_7_DESCRIPTION") + DescriptionLine(levelEight);
+        LanguageAPI.AddOverlay(levelEight.DescriptionToken, description);
 
         foreach (EclipseLevel level in levels) {
             RuleChoiceDef choice = rule.choices.Find(x => x.difficultyIndex == level.Index);
@@ -47,12 +50,15 @@ static class Difficulties {
             choice.globalName = $"{rule.globalName}.{name}";
             choice.excludeByDefault = true;
 
-            description += $"<style=cSub>\n<mspace=0.5em>({level.Number})</mspace> {level.Description}</style>";
-            LanguageAPI.Add(level.DescriptionToken, description);
+            description += DescriptionLine(level);
+            LanguageAPI.Add(level.DescriptionToken, level.Quote + description);
         }
 
         return rule;
     }
+
+    static string DescriptionLine(EclipseLevel level) =>
+        $"<style=cSub>\n<mspace=0.5em>({level.Number})</mspace> {level.Description}</style>";
 
     static void FixOrder(RuleDef rule) {
         for (int i = 0; i < rule.choices.Count; i++)

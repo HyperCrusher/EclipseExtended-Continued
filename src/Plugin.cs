@@ -19,7 +19,8 @@ public class Plugin : BaseUnityPlugin {
     const string Version = "0.1.0";
 
     void Awake() {
-        EclipseLevel[] levels = {
+        EclipseLevel levelEight = new AbandonedBazaar { Number = 8 };
+        EclipseLevel[] newLevels = {
             new ExtraBossWave { Number = 9 },
             new EarlyElites { Number = 10 },
             new MoreBosses { Number = 11 },
@@ -31,14 +32,16 @@ public class Plugin : BaseUnityPlugin {
         };
 
         try {
-            foreach (EclipseLevel level in levels) {
+            levelEight.Hook();
+
+            foreach (EclipseLevel level in newLevels) {
                 level.LoadIcons();
                 level.Hook();
             }
 
             Unlocks.Hook();
-            Menu.Hook(levels);
-            Difficulties.Add(levels);
+            Menu.Hook(newLevels);
+            Difficulties.Add(levelEight, newLevels);
         } catch (Exception error) {
             Logger.LogError($"Mod disabled. If the game just updated, that is probably why.\n{error}");
             return;

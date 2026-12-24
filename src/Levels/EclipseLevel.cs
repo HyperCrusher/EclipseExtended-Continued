@@ -11,6 +11,7 @@ abstract class EclipseLevel {
     public Sprite DarkIcon;
 
     public abstract string Description { get; }
+    public virtual string Quote => "";
 
     public bool IsActive => Run.instance && Run.instance.selectedDifficulty >= Index;
     public DifficultyIndex Index => EclipseRun.GetEclipseDifficultyIndex(Number);
