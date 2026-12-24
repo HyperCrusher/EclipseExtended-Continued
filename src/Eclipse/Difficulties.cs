@@ -21,7 +21,7 @@ static class Difficulties {
         foreach (EclipseLevel level in levels) {
             DifficultyDef difficulty = new DifficultyDef(
                 3f, level.NameToken, "", level.DescriptionToken, color, "mn", true);
-            difficulty.iconSprite = level.LoadIcon();
+            difficulty.iconSprite = level.Icon;
             difficulty.foundIconSprite = true;
 
             DifficultyAPI.difficultyDefinitions[level.Index] = difficulty;

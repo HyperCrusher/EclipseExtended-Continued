@@ -27,7 +27,11 @@ public class Plugin : BaseUnityPlugin {
         };
 
         try {
+            foreach (EclipseLevel level in levels)
+                level.LoadIcons();
+
             Unlocks.Hook();
+            Menu.Hook(levels);
             Difficulties.Add(levels);
         } catch (Exception error) {
             Logger.LogError($"Mod disabled. If the game just updated, that is probably why.\n{error}");

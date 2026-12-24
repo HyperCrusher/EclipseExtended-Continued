@@ -6,6 +6,9 @@ namespace EclipseExtendedContinued;
 
 abstract class EclipseLevel {
     public int Number;
+    public Sprite Icon;
+    public Sprite GoldIcon;
+    public Sprite DarkIcon;
 
     public abstract string Description { get; }
 
@@ -13,8 +16,14 @@ abstract class EclipseLevel {
     public string NameToken => $"ECLIPSE_{Number}_NAME";
     public string DescriptionToken => $"ECLIPSE_{Number}_DESCRIPTION";
 
-    public Sprite LoadIcon() {
-        using Stream file = typeof(EclipseLevel).Assembly.GetManifestResourceStream($"e{Number}.png");
+    public void LoadIcons() {
+        Icon = LoadIcon($"e{Number}.png");
+        GoldIcon = LoadIcon($"e{Number}gold.png");
+        DarkIcon = LoadIcon($"e{Number}dark.png");
+    }
+
+    static Sprite LoadIcon(string name) {
+        using Stream file = typeof(EclipseLevel).Assembly.GetManifestResourceStream(name);
         using MemoryStream png = new MemoryStream();
         file.CopyTo(png);
 
