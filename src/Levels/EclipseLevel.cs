@@ -12,9 +12,13 @@ abstract class EclipseLevel {
 
     public abstract string Description { get; }
 
+    public bool IsActive => Run.instance && Run.instance.selectedDifficulty >= Index;
     public DifficultyIndex Index => EclipseRun.GetEclipseDifficultyIndex(Number);
     public string NameToken => $"ECLIPSE_{Number}_NAME";
     public string DescriptionToken => $"ECLIPSE_{Number}_DESCRIPTION";
+
+    public virtual void Hook() {
+    }
 
     public void LoadIcons() {
         Icon = LoadIcon($"e{Number}.png");

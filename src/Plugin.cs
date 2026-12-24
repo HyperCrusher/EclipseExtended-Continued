@@ -8,6 +8,7 @@ namespace EclipseExtendedContinued;
 [BepInPlugin(Guid, Name, Version)]
 [BepInDependency(DifficultyAPI.PluginGUID)]
 [BepInDependency(LanguageAPI.PluginGUID)]
+[BepInDependency(RecalculateStatsAPI.PluginGUID)]
 [BepInIncompatibility("com.groovesalad.EclipseExtended")]
 public class Plugin : BaseUnityPlugin {
     const string Guid = "EclipseExtendedContinued";
@@ -27,8 +28,10 @@ public class Plugin : BaseUnityPlugin {
         };
 
         try {
-            foreach (EclipseLevel level in levels)
+            foreach (EclipseLevel level in levels) {
                 level.LoadIcons();
+                level.Hook();
+            }
 
             Unlocks.Hook();
             Menu.Hook(levels);
