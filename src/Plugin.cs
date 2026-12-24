@@ -1,6 +1,7 @@
 using System;
 using BepInEx;
 using R2API;
+using R2API.ContentManagement;
 using RoR2;
 
 namespace EclipseExtendedContinued;
@@ -8,6 +9,8 @@ namespace EclipseExtendedContinued;
 [BepInPlugin(Guid, Name, Version)]
 [BepInDependency(DifficultyAPI.PluginGUID)]
 [BepInDependency(LanguageAPI.PluginGUID)]
+[BepInDependency(PrefabAPI.PluginGUID)]
+[BepInDependency(R2APIContentManager.PluginGUID)]
 [BepInDependency(RecalculateStatsAPI.PluginGUID)]
 [BepInIncompatibility("com.groovesalad.EclipseExtended")]
 public class Plugin : BaseUnityPlugin {
