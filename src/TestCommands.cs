@@ -45,5 +45,16 @@ static class TestCommands {
             Debug.Log($"{choice.value.spawnCard.name}: costs {choice.value.cost}, chance {chance:P0}");
         }
     }
+
+    [ConCommand(commandName = "goto_teleporter", helpText = "Drops you onto this stage's teleporter.")]
+    static void GoToTeleporter(ConCommandArgs args) {
+        CharacterBody body = args.GetSenderBody();
+
+        if (!TeleporterInteraction.instance)
+            throw new ConCommandException("This stage has no teleporter.");
+
+        Vector3 aboveTeleporter = TeleporterInteraction.instance.transform.position + Vector3.up * 5f;
+        TeleportHelper.TeleportBody(body, aboveTeleporter, forceOutOfVehicle: true);
+    }
 }
 #endif
