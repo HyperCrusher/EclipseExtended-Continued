@@ -31,5 +31,19 @@ static class TestCommands {
 
         Debug.Log($"{profile.name}: {survivor.cachedName} is now on Eclipse {level}");
     }
+
+    [ConCommand(commandName = "list_spawns", helpText = "Lists the enemies this stage can spawn, with the cost and chance of each.")]
+    static void ListSpawns(ConCommandArgs args) {
+        if (!ClassicStageInfo.instance)
+            throw new ConCommandException("Start a run first.");
+
+        WeightedSelection<DirectorCard> cards = ClassicStageInfo.instance.monsterSelection;
+
+        for (int i = 0; i < cards.Count; i++) {
+            WeightedSelection<DirectorCard>.ChoiceInfo choice = cards.GetChoice(i);
+            float chance = choice.weight / cards.GetTotalWeight();
+            Debug.Log($"{choice.value.spawnCard.name}: costs {choice.value.cost}, chance {chance:P0}");
+        }
+    }
 }
 #endif
