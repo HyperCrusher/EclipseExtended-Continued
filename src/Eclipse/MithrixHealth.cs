@@ -11,7 +11,7 @@ static class MithrixHealth {
         if (!Run.instance || !BrotherKarmaUtils.IsBrotherStrict(body))
             return;
 
-        if (Run.instance.selectedDifficulty < DifficultyIndex.Eclipse1)
+        if (Run.instance.selectedDifficulty < DifficultyIndex.Eclipse1 && !EclipseArtifact.IsEnabled)
             return;
 
         if (body.baseMaxHealth < 1400f) {

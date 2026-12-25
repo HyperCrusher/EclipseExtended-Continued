@@ -27,7 +27,6 @@ static class Difficulties {
             difficulty.foundIconSprite = true;
 
             DifficultyAPI.difficultyDefinitions[level.Index] = difficulty;
-            LanguageAPI.Add(level.NameToken, $"Eclipse ({level.Number})");
         }
 
         On.RoR2.RuleDef.FromDifficulty += FinishRule;
@@ -41,6 +40,8 @@ static class Difficulties {
         string description = Language.GetString("ECLIPSE_7_DESCRIPTION") + DescriptionLine(levelEight);
         LanguageAPI.AddOverlay(levelEight.DescriptionToken, description);
 
+        string levelEightName = Language.GetString("ECLIPSE_8_NAME");
+
         foreach (EclipseLevel level in levels) {
             RuleChoiceDef choice = rule.choices.Find(x => x.difficultyIndex == level.Index);
 
@@ -50,9 +51,13 @@ static class Difficulties {
             choice.globalName = $"{rule.globalName}.{name}";
             choice.excludeByDefault = true;
 
+            LanguageAPI.Add(level.NameToken, levelEightName.Replace("8", level.Number.ToString()));
+
             description += DescriptionLine(level);
             LanguageAPI.Add(level.DescriptionToken, level.Quote + description);
         }
+
+        EclipseArtifact.Find(description);
 
         return rule;
     }

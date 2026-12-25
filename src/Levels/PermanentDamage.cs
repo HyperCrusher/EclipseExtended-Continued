@@ -1,3 +1,4 @@
+using System;
 using Mono.Cecil.Cil;
 using MonoMod.Cil;
 using RoR2;
@@ -17,14 +18,14 @@ class PermanentDamage : EclipseLevel {
 
     void ChangeLevel(ILContext il) {
         ILCursor c = new ILCursor(il);
+        ILLabel skip = null;
 
         c.GotoNext(
             MoveType.After,
-            x => x.MatchCallvirt<Run>("get_selectedDifficulty"),
-            x => x.MatchLdcI4((int)DifficultyIndex.Eclipse8));
+            x => x.MatchLdcI4((int)DifficultyIndex.Eclipse8),
+            x => x.MatchBlt(out skip));
 
-        c.Index--;
-        c.Remove();
-        c.Emit(OpCodes.Ldc_I4, (int)Index);
+        c.EmitDelegate<Func<bool>>(() => IsActive || Run.instance.selectedDifficulty < DifficultyIndex.Eclipse8);
+        c.Emit(OpCodes.Brfalse, skip);
     }
 }

@@ -13,9 +13,9 @@ abstract class EclipseLevel {
     public abstract string Description { get; }
     public virtual string Quote => "";
 
-    public bool IsActive => Run.instance && Run.instance.selectedDifficulty >= Index;
+    public bool IsActive => Run.instance && (Run.instance.selectedDifficulty >= Index || EclipseArtifact.IsEnabled);
     public DifficultyIndex Index => EclipseRun.GetEclipseDifficultyIndex(Number);
-    public string NameToken => $"ECLIPSE_{Number}_NAME";
+    public string NameToken => $"GROOVYECLIPSE_{Number}_NAME"; // Inferno looks for this prefix
     public string DescriptionToken => $"ECLIPSE_{Number}_DESCRIPTION";
 
     public virtual void Hook() {
