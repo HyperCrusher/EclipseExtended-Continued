@@ -11,14 +11,14 @@ static class EclipseArtifact {
     public static bool IsEnabled =>
         artifact && RunArtifactManager.instance && RunArtifactManager.instance.IsArtifactEnabled(artifact);
 
-    public static void Find(string lastLevelDescription) {
+    public static void Find() {
         artifact = ArtifactCatalog.FindArtifactDef("ARTIFACT_ZETECLIFACT");
-        if (!artifact)
-            return;
+        if (artifact)
+            artifact.descriptionToken = DescriptionToken;
+    }
 
-        string levelList = lastLevelDescription.Substring(lastLevelDescription.IndexOf("<style=cSub>"));
-
-        LanguageAPI.Add(DescriptionToken, $"Enables all Eclipse modifiers.{levelList}");
-        artifact.descriptionToken = DescriptionToken;
+    public static void AddText(string description, string language) {
+        string levelList = description.Substring(description.IndexOf("<style=cSub>"));
+        LanguageAPI.Add(DescriptionToken, $"Enables all Eclipse modifiers.{levelList}", language);
     }
 }

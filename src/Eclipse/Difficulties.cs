@@ -37,11 +37,6 @@ static class Difficulties {
         RuleDef rule = orig();
         FixOrder(rule);
 
-        string description = Language.GetString("ECLIPSE_7_DESCRIPTION") + DescriptionLine(levelEight);
-        LanguageAPI.AddOverlay(levelEight.DescriptionToken, description);
-
-        string levelEightName = Language.GetString("ECLIPSE_8_NAME");
-
         foreach (EclipseLevel level in levels) {
             RuleChoiceDef choice = rule.choices.Find(x => x.difficultyIndex == level.Index);
 
@@ -50,16 +45,31 @@ static class Difficulties {
             choice.localName = name;
             choice.globalName = $"{rule.globalName}.{name}";
             choice.excludeByDefault = true;
-
-            LanguageAPI.Add(level.NameToken, levelEightName.Replace("8", level.Number.ToString()));
-
-            description += DescriptionLine(level);
-            LanguageAPI.Add(level.DescriptionToken, level.Quote + description);
         }
 
-        EclipseArtifact.Find(description);
+        EclipseArtifact.Find();
+
+        AddText();
+        Language.onCurrentLanguageChanged += AddText;
 
         return rule;
+    }
+
+    static void AddText() {
+        string language = Language.currentLanguageName;
+        string levelEightName = Language.GetString("ECLIPSE_8_NAME");
+
+        string description = Language.GetString("ECLIPSE_7_DESCRIPTION") + DescriptionLine(levelEight);
+        LanguageAPI.Add(levelEight.DescriptionToken, description, language);
+
+        foreach (EclipseLevel level in levels) {
+            description += DescriptionLine(level);
+
+            LanguageAPI.Add(level.NameToken, levelEightName.Replace("8", level.Number.ToString()), language);
+            LanguageAPI.Add(level.DescriptionToken, level.Quote + description, language);
+        }
+
+        EclipseArtifact.AddText(description, language);
     }
 
     static string DescriptionLine(EclipseLevel level) =>
