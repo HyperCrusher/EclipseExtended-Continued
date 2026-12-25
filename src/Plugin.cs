@@ -41,6 +41,7 @@ public class Plugin : BaseUnityPlugin {
 
             MithrixHealth.Hook();
             Unlocks.Hook();
+            ReturnToLobby.Hook();
             Menu.Hook(newLevels);
             Difficulties.Add(levelEight, newLevels);
         } catch (Exception error) {
