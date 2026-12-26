@@ -22,7 +22,7 @@ levels. Inferno and CurseCatcher work with the new levels too. Make an issue if 
 Groove_Salad made the original mod, the levels and the icons, and said anyone can
 update it:
 
-![Groove_Salad on Discord: "I don't know anyone else should feel free to update it if they want"](assets/permission.png)
+![Groove_Salad on Discord: "I don't know anyone else should feel free to update it if they want"](https://raw.githubusercontent.com/HyperCrusher/EclipseExtended-Continued/master/assets/permission.png)
 
 The image is from two years ago don't ask me where I got it, because I don't know either.
 
