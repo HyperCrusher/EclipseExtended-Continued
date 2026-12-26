@@ -5,6 +5,7 @@
     <LangVersion>latest</LangVersion>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
   </PropertyGroup>
 
   <ItemGroup>
@@ -16,7 +17,6 @@
     <PackageReference Include="R2API.ContentManagement" Version="1.0.10" />
     <PackageReference Include="R2API.Difficulty" Version="1.1.2" />
     <PackageReference Include="R2API.Language" Version="1.1.0" />
-    <PackageReference Include="R2API.Networking" Version="1.0.4" />
     <PackageReference Include="R2API.Prefab" Version="1.1.1" />
     <PackageReference Include="R2API.RecalculateStats" Version="1.7.0" />
   </ItemGroup>
@@ -30,7 +30,7 @@
       <PackageFolder>bin/$(Configuration)/package</PackageFolder>
     </PropertyGroup>
     <ItemGroup>
-      <PackageFile Include="$(TargetPath);README.md;LICENSE;thunderstore/*" />
+      <PackageFile Include="$(TargetPath);README.md;CHANGELOG.md;LICENSE;thunderstore/*" />
     </ItemGroup>
     <RemoveDir Directories="$(PackageFolder)" />
     <Copy SourceFiles="@(PackageFile)" DestinationFolder="$(PackageFolder)" />

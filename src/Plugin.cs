@@ -16,7 +16,7 @@ namespace EclipseExtendedContinued;
 public class Plugin : BaseUnityPlugin {
     const string Guid = "EclipseExtendedContinued";
     const string Name = "EclipseExtendedContinued";
-    const string Version = "0.1.0";
+    const string Version = "1.0.0";
 
     void Awake() {
         EclipseLevel levelEight = new AbandonedBazaar { Number = 8 };
