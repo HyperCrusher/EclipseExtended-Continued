@@ -1,3 +1,7 @@
+## 1.0.1
+
+- Added a link to the GitHub repo
+
 ## 1.0.0
 
 First release. What's different from EclipseExtended 1.0.2:

@@ -1,7 +1,7 @@
 {
   "name": "EclipseExtendedContinued",
-  "version_number": "1.0.0",
-  "website_url": "",
+  "version_number": "1.0.1",
+  "website_url": "https://github.com/HyperCrusher/EclipseExtended-Continued",
   "description": "Adds 8 new challenge levels to the Eclipse gamemode.",
   "dependencies": [
     "bbepis-BepInExPack-5.4.2122",
